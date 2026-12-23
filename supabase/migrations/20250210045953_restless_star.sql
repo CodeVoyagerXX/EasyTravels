@@ -75,7 +75,7 @@ CREATE POLICY "Vehicles are viewable by everyone"
 CREATE POLICY "Only admins can insert vehicles"
   ON vehicles FOR INSERT
   TO authenticated
-  USING (auth.jwt() ->> 'role' = 'admin');
+  WITH CHECK (auth.jwt() ->> 'role' = 'admin');
 
 CREATE POLICY "Only admins can update vehicles"
   ON vehicles FOR UPDATE

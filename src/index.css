@@ -1,3 +1,119 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-canvas font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  /* Sinhala vowel signs sit above and below the line, so headings need more room and no tight tracking */
+  html[lang='si'] :is(h1, h2, h3) {
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-title {
+    @apply text-3xl font-bold tracking-tight sm:text-4xl;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-center text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white hover:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-ink hover:border-slate-400 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn bg-red-700 text-white hover:bg-red-800;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+  .field {
+    @apply block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate-500 hover:border-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/25 sm:text-sm;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-red-600 focus:ring-red-600/25;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .pill {
+    @apply inline-flex min-h-10 shrink-0 items-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400;
+  }
+  .pill-on {
+    @apply border-ink bg-ink text-white hover:border-ink;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-slate-200;
+  }
+  dialog.modal {
+    @apply m-auto max-h-[92dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-700 shadow-lift;
+    animation: rise 180ms ease-out;
+  }
+  dialog.drawer {
+    @apply m-0 ml-auto h-dvh max-h-none w-[min(20rem,88vw)] bg-white p-0 text-slate-700 shadow-lift;
+    animation: slide-in 200ms ease-out;
+  }
+  dialog::backdrop {
+    background: rgb(15 23 42 / 0.6);
+    animation: fade 180ms ease-out;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Keep the map's own layers below the sticky header and dialogs */
+.leaflet-container {
+  z-index: 0;
+  font: inherit;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; border-color: #cbd5e1; }
+}
